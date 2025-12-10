@@ -1774,6 +1774,50 @@ read_db_from_layout (rdb::Database *db, tl::InputStream &is)
 }
 
 void
+Database::load_from_string (std::string content)
+{
+  tl::log << "Loading RDB from string content";
+  clear ();
+  
+  // Create an InputMemoryStream from the string content
+  tl::InputMemoryStream memory_stream(
+    content.c_str(),
+    content.size(),
+    false  // don't take ownership of the string data
+  );
+  
+  // Wrap it in an InputStream
+  tl::InputStream stream(memory_stream);
+  
+  bool ok = false;
+  try {
+    //  try reading a stream file
+    read_db_from_layout (this, stream);
+    ok = true;
+  } catch (tl::Exception &) {
+    stream.reset ();
+  }
+  
+  if (! ok) {
+    //  try reading a DB file
+    clear ();
+    rdb::Reader reader (stream);
+    reader.read (*this);
+  }
+  
+  // For string content, these won't have meaningful file paths
+  set_filename ("memory");  // or some other indicator
+  set_name ("memory");
+  
+  reset_modified ();
+  
+  if (tl::verbosity () >= 10) {
+    tl::info << "Loaded RDB from string content";
+  }
+}
+
+
+void
 Database::load (std::string fn)
 {
   tl::log << "Loading RDB from " << fn;

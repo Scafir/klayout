@@ -1727,6 +1727,14 @@ Class<rdb::Database> decl_ReportDatabase ("rdb", "ReportDatabase",
     "@param item The item to modify\n"
     "@param visited True to set the item to visited state, false otherwise\n"
   ) +
+  gsi::method ("load_from_string", &rdb::Database::load_from_string, gsi::arg ("content"),
+    "@brief Loads the database from the given string\n"
+    "@param content The string from which to load the database\n"
+  ) +
+  gsi::method ("write_to_string", &rdb::Database::write_to_string,
+    "@brief Returns the database content as a string\n"
+    "@return the string"
+  ) +
   gsi::method ("load", &rdb::Database::load, gsi::arg ("filename"),
     "@brief Loads the database from the given file\n"
     "@param filename The file from which to load the database\n"

@@ -2450,6 +2450,11 @@ public:
   }
 
   /**
+   *  @brief Return the database as a string
+   */
+  std::string write_to_string ();
+
+  /**
    *  @brief Save the database to a file
    */
   void save (const std::string &filename);
@@ -2469,6 +2474,13 @@ public:
    *  "load (this->filename ())" for reloading.
    */
   void load (std::string filename);
+
+  /**
+   *  @brief Load the database from a string
+   *
+   *  Note: This clears the existing database.
+   */
+  void load_from_string (std::string content);
 
   /**
    *  @brief Applies the attributes from a different database

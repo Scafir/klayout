@@ -128,6 +128,18 @@ rdb::Database::save (const std::string &fn)
   set_filename (fn);
 }
 
+std::string rdb::Database::write_to_string ()
+{
+  tl::OutputStringStream string_stream;
+  tl::OutputStream os(string_stream, true); //crash due to this
+  make_rdb_structure (this).write (os, *this);
+  if (tl::verbosity() >= 10) {
+    tl::log << "Generated RDB string content";
+  }
+
+  return string_stream.string();
+}
+
 void
 rdb::Database::write (const std::string &fn)
 {
